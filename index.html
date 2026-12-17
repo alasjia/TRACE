@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TRACE: Supplementary Animations</title>
+<style>
+  body { margin: 0; font-family: -apple-system, "Segoe UI", Helvetica, Arial, sans-serif; color: #222; background: #fff; line-height: 1.55; }
+  main { max-width: 1500px; margin: 0 auto; padding: 32px 24px 64px; }
+  h1 { font-size: 1.7em; line-height: 1.3; margin: 0 0 6px; }
+  .sub { color: #555; font-size: 1.1em; margin: 0 0 28px; }
+  h2 { font-size: 1.45em; margin: 48px 0 6px; padding-top: 12px; border-top: 1px solid #ddd; }
+  h3 { font-size: 1.15em; margin: 28px 0 8px; }
+  h4 { font-size: 1em; margin: 22px 0 6px; }
+  p, li { max-width: 1000px; }
+  nav a { margin-right: 18px; }
+  .legend { background: #f6f6f6; border-radius: 6px; padding: 14px 22px; }
+  .legend ul { margin: 6px 0; padding-left: 20px; }
+  .videos { display: grid; grid-template-columns: repeat(auto-fit, minmax(420px, 1fr)); gap: 24px; }
+  .videos figure, .anim { margin: 0; }
+  video { width: 100%; height: auto; background: #000; border-radius: 4px; }
+  .anim img { width: 100%; height: auto; display: block; border: 1px solid #e3e3e3; }
+  figcaption { font-size: 0.92em; color: #444; margin-top: 4px; }
+  .note { color: #a33; }
+</style>
+</head>
+<body>
+<main>
+
+<h1>Safe and Efficient Lane-Change Decision-making via Deep Reinforcement Learning with a Collision-Constrained Planner</h1>
+
+<p>This page shows the two episodes discussed in the qualitative results of the paper.
+For each case, it shows TRACE (ours) in closed loop with the CARLA simulator, followed by bird's-eye animations of all methods.</p>
+
+<nav><a href="#case1">Case 1</a><a href="#case2">Case 2</a><a href="#legend">How to read the animations</a></nav>
+
+<div class="legend" id="legend">
+  <strong>How to read the animations</strong>
+  <ul>
+    <li>Played at twice the real speed. The camera follows the ego vehicle. The lateral scale is stretched three times.</li>
+    <li>Black: ego vehicle, with its speed (m/s) above it. Gray line: path driven by the ego vehicle. Black dashed line: plan of the ego vehicle for the next 3&nbsp;s.</li>
+    <li>Surrounding vehicles show their number inside and their speed (m/s) next to them. Brown: slow vehicle. Green: exiting vehicle. Blue: other vehicles. Red: crashed vehicle. Magenta box: vehicle changing lanes.</li>
+    <li>Red band and outline: the vehicle with the highest PIDP risk of the ego vehicle's plan, darker for a higher risk. The PIDP value is also given at the top right.</li>
+  </ul>
+  <strong>CARLA videos</strong>
+  <ul>
+    <li>Played in real time. TRACE runs without retraining. The ego vehicle (red) is a Toyota Prius simulated by the physics engine of CARLA.</li>
+    <li>Top: bird's-eye view with the plan of TRACE for the next 3&nbsp;s (orange). Bottom: view from behind the ego vehicle, with time, speed, and lane decision.</li>
+    <li>Lane-change window (15&nbsp;s): on a straight road of the Town06 map. Whole episode (120&nbsp;s): on the highway of the Town04 map.</li>
+  </ul>
+</div>
+
+<!-- ======================================================================= -->
+<h2 id="case1">Case 1</h2>
+
+<h3>TRACE in CARLA</h3>
+<div class="videos">
+  <figure>
+    <video controls muted playsinline preload="metadata" src="case1/carla_town06_15s.mp4"></video>
+    <figcaption>Lane-change window, Town06: 15&nbsp;s from 19.5&nbsp;s of the episode.</figcaption>
+  </figure>  
+  <figure>
+    <video controls muted playsinline preload="metadata" src="case1/carla_town04_120s.mp4"></video>
+    <figcaption>Whole episode, 0&ndash;120&nbsp;s, Town04.</figcaption>
+  </figure>
+</div>
+
+<h3>All methods in our simulator (whole episode)</h3>
+<div class="anim"><h4>TRACE (Ours)</h4><img loading="lazy" src="case1/TRACE.gif" alt="Case 1, TRACE"></div>
+<div class="anim"><h4>TRACE-TTC</h4><img loading="lazy" src="case1/TRACE-TTC.gif" alt="Case 1, TRACE-TTC"></div>
+<div class="anim"><h4>TRACE-Sparse</h4><img loading="lazy" src="case1/TRACE-Sparse.gif" alt="Case 1, TRACE-Sparse"></div>
+<div class="anim"><h4>IDM+MOBIL</h4><img loading="lazy" src="case1/IDM-MOBIL.gif" alt="Case 1, IDM+MOBIL"></div>
+<div class="anim"><h4>IDM+MIQP</h4><img loading="lazy" src="case1/IDM-MIQP.gif" alt="Case 1, IDM+MIQP"></div>
+<div class="anim"><h4>Frenet-Sampling</h4><img loading="lazy" src="case1/Frenet-Sampling.gif" alt="Case 1, Frenet-Sampling"></div>
+<div class="anim"><h4>IDM+RL</h4><img loading="lazy" src="case1/IDM-RL.gif" alt="Case 1, IDM+RL"></div>
+
+<!-- ======================================================================= -->
+<h2 id="case2">Case 2</h2>
+
+<h3>TRACE in CARLA</h3>
+<div class="videos">
+  <figure>
+    <video controls muted playsinline preload="metadata" src="case2/carla_town06_15s.mp4"></video>
+    <figcaption>Lane-change window, Town06: 15&nbsp;s from 87.5&nbsp;s of the episode.</figcaption>
+  </figure>  
+  <figure>
+    <video controls muted playsinline preload="metadata" src="case2/carla_town04_120s.mp4"></video>
+    <figcaption>Whole episode, 0&ndash;120&nbsp;s, Town04.</figcaption>
+  </figure>
+</div>
+
+<h3>All methods in our simulator (whole episode)</h3>
+<div class="anim"><h4>TRACE (Ours)</h4><img loading="lazy" src="case2/TRACE.gif" alt="Case 2, TRACE"></div>
+<div class="anim"><h4>TRACE-TTC</h4><img loading="lazy" src="case2/TRACE-TTC.gif" alt="Case 2, TRACE-TTC"></div>
+<div class="anim"><h4>TRACE-Sparse</h4><img loading="lazy" src="case2/TRACE-Sparse.gif" alt="Case 2, TRACE-Sparse"></div>
+<div class="anim"><h4>IDM+MOBIL</h4><img loading="lazy" src="case2/IDM-MOBIL.gif" alt="Case 2, IDM+MOBIL"></div>
+<div class="anim"><h4>IDM+MIQP</h4><img loading="lazy" src="case2/IDM-MIQP.gif" alt="Case 2, IDM+MIQP"></div>
+<div class="anim"><h4>Frenet-Sampling</h4><img loading="lazy" src="case2/Frenet-Sampling.gif" alt="Case 2, Frenet-Sampling"></div>
+<div class="anim"><h4>IDM+RL</h4><img loading="lazy" src="case2/IDM-RL.gif" alt="Case 2, IDM+RL">
+  <p class="note">The episode ends at 92.3&nbsp;s because of a rear-end collision.</p></div>
+
+</main>
+</body>
+</html>
